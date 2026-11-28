@@ -1,56 +1,51 @@
-# CaméléMots 🦎 — Outil d'aide à la lecture multiplateforme
+# CaméléMots — Outil d'aide à la lecture par syllabes
 
-**CaméléMots** accompagne les enfants, parents, enseignants et AESH dans l'apprentissage de la lecture sur **Web**, **Windows (`.exe`)**, **Android (Google Play Store)** et **Extension Chrome**, à partir d'une base de code partagée.
+**CaméléMots** fait partie de la suite d'applications éducatives [**Faunedamental**](https://faunedamental.fr/). Il accompagne les enfants, parents, enseignants et AESH dans l'apprentissage de la lecture (avec un soin particulier pour les élèves DYS) sur **Web**, **Windows (`.exe`)**, **Android** et **Extension Chrome**, à partir d'une base de code partagée (`web/`).
 
----
+## Accès à l'application
 
-## 📁 Arborescence du projet
+- **Portail Faunedamental :** [faunedamental.fr/camelemots](https://faunedamental.fr/camelemots/)
+- **Application Web (Cloudflare) :** [camelemots.faunedamental.fr](https://camelemots.faunedamental.fr/)
+
+## Fonctionnalités et modèle Freemium
+
+- **Gratuit (sans compte requis) :**
+  - Découpage automatique **par syllabes** en couleurs alternées.
+  - Lettres muettes grisées et repérage des liaisons (`‿`).
+  - Polices lisibles sans sérif (*Lexend*, *Verdana*, *Arial*), taille réglable jusqu'à `56 px`, menu pliable et mode lecture épuré.
+- **Pass Éducatif Pro (`2,95 € / mois` ou `29,95 € / an`, -15 %) :**
+  - Découpage **par phrases** en couleurs alternées.
+  - Polices adaptées supplémentaires (*Andika*, *Atkinson Hyperlegible*, polices avec sérif), palette complète des **7 couleurs**, espacement très aéré et fond papier sépia.
+  - **Impression et export PDF** des textes adaptés.
+  - **Bibliothèque Cloud** synchronisée entre vos appareils.
+  - **Un seul compte Google et un seul abonnement** valables sur **CaméléMots**, **Calculosore**, **Léoparle** et toutes les applications Faunedamental (avec grâce hors-ligne de 7 jours).
+
+## Arborescence
 
 ```text
-Lecture par syllabes/
-├── README.md                              ← Guide général du projet
-├── package.json                           ← Scripts de build Windows (.exe) & Android (Capacitor)
-├── capacitor.config.json                  ← Configuration Android (pointe vers web/)
-├── web/                                   ← CODE PARTAGÉ (Web + Windows .exe + Android)
-│   ├── index.html                         ← Interface principale + modales Compte & Cloud
-│   ├── manifest.json                      ← Métadonnées d'application
-│   ├── css/style.css                      ← Styles, menu pliable, modales & impression PDF
+├── web/                    ← Application Web partagée (site, Electron, Capacitor)
+│   ├── index.html
+│   ├── manifest.json
+│   ├── css/style.css
 │   ├── js/
-│   │   ├── config.js                      ← Clés Supabase / Stripe (mode aperçu local intégré)
-│   │   ├── engine.js                      ← Moteur de découpage (syllabes, phrases, muettes, liaisons)
-│   │   ├── auth.js                        ← Google OAuth2, vérification abonnement Pro & Cloud
-│   │   └── app.js                         ← Contrôleur UI + gestion Freemium / Pro
-│   └── assets/                            ← Logo et icônes
-├── desktop/                               ← Wrapper Windows (.exe via Electron)
-│   ├── main.js                            ← Fenêtre native, protocole camelemots://
-│   └── preload.js                         ← Pont sécurisé Electron ↔ web/
-├── mobile/                                ← Projet Android généré par Capacitor (Play Store .aab)
-├── backend/                               ← Backend sécurisé Supabase + Stripe
-│   └── supabase/
-│       ├── migrations/001_init.sql        ← Tables profiles, subscriptions, saved_texts + RLS
-│       └── functions/
-│           ├── create-checkout-session/   ← Création de session Stripe Checkout
-│           ├── create-portal-session/     ← Portail client Stripe (factures / annulation)
-│           └── stripe-webhook/            ← Vérification serveur & mise à jour de l'abonnement
-├── extension/                             ← Extension Chrome autonome (Manifest V3)
-├── assets/                                ← Logos HD sources
-├── docs/
-│   ├── DEPLOIEMENT_ANDROID_WINDOWS.md     ← Guide complet Supabase, Stripe, .exe et Play Store
-│   └── post_linkedin.txt                  ← Post de présentation
-└── archives/                              ← Anciens exports (.zip) et scripts
+│   │   ├── config.js       ← Configuration publique Supabase / URLs
+│   │   ├── engine.js       ← Moteur de syllabation, muettes et liaisons
+│   │   ├── auth.js         ← Compte Google, statut Pro & bibliothèque cloud
+│   │   └── app.js          ← Interface et réglages d'accessibilité
+│   └── assets/             ← Logo et icônes
+├── desktop/                ← Wrapper Windows (.exe via Electron)
+├── mobile/                 ← Cible Android (Capacitor)
+├── extension/              ← Extension Chrome autonome (Manifest V3)
+├── wrangler.jsonc          ← Configuration de déploiement Cloudflare Workers
+├── capacitor.config.json   ← Configuration mobile Capacitor
+└── package.json            ← Scripts de build desktop & mobile
 ```
 
----
+## Tester en local et déployer
 
-## ✨ Modèle Freemium intégré
+- **Test rapide :** ouvrez directement `web/index.html` dans votre navigateur (ou lancez un petit serveur statique sur `web/`).
+- **Déploiement Web (Cloudflare) :** le fichier `wrangler.jsonc` est configuré pour publier automatiquement le dossier `./web` sur **Cloudflare Workers** à chaque `git push` sur `main`.
 
-- **Gratuit (sans compte requis)** : découpage **par syllabes** (lettres muettes grisées + liaisons `‿`), mode normal, polices **Sans sérif** (*Lexend, Verdana, Arial*), taille jusqu'à `56 px`, menu pliable et mode lecture seul.
-- **CaméléMots Pro (compte synchronisé Windows & Android)** : découpage **par phrases**, polices **Avec sérif** + **Andika** & **Atkinson Hyperlegible**, palette complète des **7 couleurs**, espacement très aéré & fond sépia, **Impression / Export PDF**, et **Bibliothèque Cloud** synchronisée entre vos appareils.
+## Contact
 
----
-
-## 🚀 Tester immédiatement (sans installation)
-
-Double-cliquez sur **`web/index.html`** : l'application démarre en **mode aperçu local** tant que vos clés Supabase ne sont pas renseignées dans `web/js/config.js`. Cliquez sur **Connexion** en haut à droite pour tester le passage entre **Gratuit** et **Pro** en un clic.
-
-Pour activer **Google OAuth2**, **Stripe**, compiler le **`.exe` Windows** et publier sur le **Google Play Store**, suivez le guide complet : [docs/DEPLOIEMENT_ANDROID_WINDOWS.md](docs/DEPLOIEMENT_ANDROID_WINDOWS.md).
+Questions, retours d'enseignants ou demandes d'améliorations : **faunedamental@gmail.com** — [faunedamental.fr](https://faunedamental.fr/)
