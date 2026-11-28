@@ -58,13 +58,14 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    height: 36px;
-    padding: 0 14px;
+    gap: 6px;
+    height: 33px;
+    padding: 0 12px;
     border-radius: 999px;
     font-family: var(--fd-font-head);
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
     border: 1px solid transparent;
     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
@@ -162,19 +163,26 @@ body {
     display: grid;
     grid-template-rows: 1fr;
     opacity: 1;
-    transition: grid-template-rows 0.26s ease, opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, margin 0.2s ease;
+    overflow: hidden;
+    transition: grid-template-rows 0.24s ease, opacity 0.18s ease, border-width 0.18s ease, margin 0.2s ease;
 }
 
 .toolbar.collapsed {
     grid-template-rows: 0fr;
+    max-height: 0;
     opacity: 0;
-    border-color: transparent;
+    border-width: 0;
     box-shadow: none;
-    margin-top: 0;
+    margin: 0 auto;
     pointer-events: none;
 }
 
+.toolbar.collapsed + .workspace {
+    padding-top: 10px;
+}
+
 .toolbar-inner {
+    min-height: 0;
     overflow: hidden;
 }
 
@@ -739,14 +747,36 @@ body.menu-collapsed .editor-panel {
 
     .toolbar {
         position: static;
+        width: calc(100% - 20px);
     }
 
     .toolbar-content {
-        padding: 14px 16px;
+        padding: 12px 14px;
     }
 
     .app-header {
-        padding: 12px 16px;
+        padding: 7px 10px;
+        gap: 8px;
+    }
+
+    .app-header .fd-header-actions {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+    }
+
+    .app-header .fd-header-actions::-webkit-scrollbar {
+        display: none;
+    }
+
+    .app-header .btn {
+        height: 31px;
+        padding: 0 10px;
+        font-size: 12px;
+        flex-shrink: 0;
     }
 
     .syllable-options.hidden-options {
