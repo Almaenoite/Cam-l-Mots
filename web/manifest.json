@@ -1,0 +1,23 @@
+{
+  "name": "CaméléMots — Atelier de lecture adaptée",
+  "short_name": "CaméléMots",
+  "description": "Outil d'aide à la lecture par syllabes et par phrases pour les enfants, parents, enseignants et AESH.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#E67E22",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

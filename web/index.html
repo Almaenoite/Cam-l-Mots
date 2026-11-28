@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E67E22">
+    <title>CaméléMots — Atelier de lecture adaptée</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Lora:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <img src="assets/logo.png" alt="Logo CaméléMots" class="brand-logo">
+            <div class="brand-text">
+                <h1>CaméléMots</h1>
+                <span class="brand-tagline">Atelier de lecture adaptée</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button
+                type="button"
+                class="btn btn-secondary btn-menu-toggle"
+                id="toggleMenuBtn"
+                aria-expanded="true"
+                aria-controls="toolbarMenu"
+                title="Afficher ou masquer le menu des réglages"
+            >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+                <span id="toggleMenuLabel">Masquer le menu</span>
+                <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" id="libraryBtn" title="Vos textes sauvegardés dans le cloud">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Mes textes</span>
+                <span class="pro-tag">PRO</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="toggleFocusBtn" title="Afficher uniquement le texte en grand">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span id="toggleFocusLabel">Mode lecture seul</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="printBtn" title="Imprimer ou enregistrer en PDF">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Imprimer / PDF</span>
+                <span class="pro-tag pro-tag-light">PRO</span>
+            </button>
+            <button type="button" class="btn btn-account" id="accountBtn" title="Compte et abonnement CaméléMots">
+                <span class="account-avatar" id="accountAvatar" aria-hidden="true">👤</span>
+                <span id="accountBtnLabel">Connexion</span>
+                <span class="plan-pill" id="accountPlanPill" hidden>PRO</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="toolbar" id="toolbarMenu" aria-label="Réglages de lecture">
+        <div class="toolbar-inner">
+            <div class="toolbar-content">
+                <div class="toolbar-primary">
+            <!-- 1. Mode de découpage -->
+            <div class="control-group">
+                <span class="control-label">Découpage</span>
+                <div class="segmented" role="group" aria-label="Mode de découpage">
+                    <button type="button" class="seg-btn active" data-mode="syllables">Par syllabes</button>
+                    <button type="button" class="seg-btn" data-mode="segments">Par phrases <span class="pro-tag">PRO</span></button>
+                    <button type="button" class="seg-btn" data-mode="none">Normal</button>
+                </div>
+            </div>
+
+            <!-- 2. Police : Sans sérif / Avec sérif -->
+            <div class="control-group">
+                <span class="control-label">Police d'écriture</span>
+                <div class="font-controls">
+                    <div class="segmented" role="group" aria-label="Type de police">
+                        <button type="button" class="seg-btn active" data-font-category="sans">
+                            <span class="font-preview-sans">Aa</span> Sans sérif
+                        </button>
+                        <button type="button" class="seg-btn" data-font-category="serif">
+                            <span class="font-preview-serif">Aa</span> Avec sérif <span class="pro-tag">PRO</span>
+                        </button>
+                    </div>
+                    <select id="fontSelect" class="font-select" aria-label="Choisir une police précise"></select>
+                </div>
+            </div>
+
+            <!-- 3. Taille de la police -->
+            <div class="control-group">
+                <span class="control-label">Taille du texte</span>
+                <div class="size-controls">
+                    <button type="button" class="icon-btn" id="fontSizeDown" aria-label="Réduire la taille du texte" title="Réduire">A−</button>
+                    <input type="range" id="fontSizeRange" min="16" max="56" step="2" value="26" aria-label="Taille de la police en pixels">
+                    <button type="button" class="icon-btn" id="fontSizeUp" aria-label="Augmenter la taille du texte" title="Agrandir">A+</button>
+                    <span class="size-badge" id="fontSizeValue">26 px</span>
+                </div>
+            </div>
+
+            <!-- 4. Couleur d'accent -->
+            <div class="control-group" id="colorGroup">
+                <span class="control-label">Couleur d'accent</span>
+                <div class="color-options" id="colorOptions" role="radiogroup" aria-label="Couleur d'accentuation">
+                    <button type="button" class="color-dot active" data-color="#E67E22" style="background-color: #E67E22;" title="Orange doux" aria-label="Orange doux"></button>
+                    <button type="button" class="color-dot" data-color="#FF6B6B" style="background-color: #FF6B6B;" title="Corail" aria-label="Corail"></button>
+                    <button type="button" class="color-dot" data-color="#48BB78" style="background-color: #48BB78;" title="Vert prairie" aria-label="Vert prairie"></button>
+                    <button type="button" class="color-dot" data-color="#4299E1" style="background-color: #4299E1;" title="Bleu ciel" aria-label="Bleu ciel"></button>
+                    <button type="button" class="color-dot" data-color="#9F7AEA" style="background-color: #9F7AEA;" title="Lavande" aria-label="Lavande"></button>
+                    <button type="button" class="color-dot" data-color="#ED64A6" style="background-color: #ED64A6;" title="Rose" aria-label="Rose"></button>
+                    <button type="button" class="color-dot" data-color="#38B2AC" style="background-color: #38B2AC;" title="Turquoise" aria-label="Turquoise"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toolbar-secondary">
+            <div class="syllable-options" id="syllableOptions">
+                <label class="toggle-chip">
+                    <input type="checkbox" id="toggleSilent" checked>
+                    <span>Lettres muettes grisées</span>
+                </label>
+                <label class="toggle-chip">
+                    <input type="checkbox" id="toggleLiaisons" checked>
+                    <span>Liaisons <span class="arc-demo">‿</span></span>
+                </label>
+            </div>
+
+            <div class="comfort-options">
+                <div class="mini-group">
+                    <span class="mini-label">Espacement</span>
+                    <div class="segmented segmented-sm" role="group" aria-label="Espacement du texte">
+                        <button type="button" class="seg-btn" data-spacing="normal">Normal</button>
+                        <button type="button" class="seg-btn active" data-spacing="relaxed">Aéré</button>
+                        <button type="button" class="seg-btn" data-spacing="wide">Très aéré <span class="pro-tag">PRO</span></button>
+                    </div>
+                </div>
+
+                <div class="mini-group">
+                    <span class="mini-label">Fond</span>
+                    <div class="paper-options" role="radiogroup" aria-label="Couleur de fond de la feuille">
+                        <button type="button" class="paper-dot" data-paper="white" title="Blanc pur" aria-label="Fond blanc"></button>
+                        <button type="button" class="paper-dot active" data-paper="cream" title="Crème doux (anti-fatigue)" aria-label="Fond crème doux"></button>
+                        <button type="button" class="paper-dot" data-paper="sepia" title="Sépia léger" aria-label="Fond sépia léger"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="workspace" id="workspace">
+        <!-- Panneau gauche : saisie / collage du texte -->
+        <section class="panel editor-panel" id="editorPanel" aria-label="Zone de saisie du texte">
+            <div class="panel-header">
+                <h2 class="panel-title">Votre texte</h2>
+                <div class="panel-actions">
+                    <button type="button" class="chip-btn" id="sampleBtn" title="Charger un texte d'exemple">Exemple</button>
+                    <button type="button" class="chip-btn" id="pasteBtn" title="Coller depuis le presse-papiers">Coller</button>
+                    <button type="button" class="chip-btn chip-btn-danger" id="clearBtn" title="Effacer le texte">Effacer</button>
+                </div>
+            </div>
+            <textarea
+                id="sourceText"
+                class="source-textarea"
+                spellcheck="true"
+                placeholder="Écrivez ou collez votre texte ici...&#10;&#10;Le texte se transforme instantanément à droite selon vos réglages (syllabes, phrases, police et taille)."
+            ></textarea>
+            <div class="panel-footer">
+                <span class="stats" id="textStats">0 mot</span>
+                <span class="hint">Sauvegardé automatiquement sur cet appareil</span>
+            </div>
+        </section>
+
+        <!-- Panneau droit : feuille de lecture formatée -->
+        <section class="panel reader-panel" id="readerPanel" aria-label="Zone de lecture adaptée">
+            <div class="panel-header">
+                <div class="reader-meta" id="readerMeta">Par syllabes · Lexend (Sans sérif) · 26 px</div>
+                <button type="button" class="chip-btn" id="backToEditBtn" hidden>Modifier le texte</button>
+            </div>
+
+            <article class="reading-sheet paper-cream spacing-relaxed" id="readingSheet">
+                <div class="reading-output" id="readingOutput" aria-live="polite"></div>
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-icon">🦎</div>
+                    <p class="empty-title">Prêt pour la lecture !</p>
+                    <p class="empty-subtitle">Saisissez ou collez un texte à gauche pour le voir apparaître ici, ou essayez avec un texte d'exemple.</p>
+                    <button type="button" class="btn btn-secondary" id="emptySampleBtn">Charger un texte d'exemple</button>
+                </div>
+            </article>
+
+            <footer class="reading-legend" id="readingLegend"></footer>
+        </section>
+    </main>
+
+    <!-- Modale Compte, Authentification Google OAuth2 & Abonnement Pro -->
+    <div class="modal-backdrop" id="accountModal" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+            <div class="modal-header">
+                <h2 id="accountModalTitle">Compte &amp; Abonnement CaméléMots</h2>
+                <button type="button" class="modal-close" data-close-modal="accountModal" aria-label="Fermer">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-context-msg" id="upgradeContextMsg" hidden></p>
+
+                <!-- Bandeau Mode Aperçu Local (tant que Supabase n'est pas configuré dans config.js) -->
+                <div class="demo-banner" id="demoBanner" hidden>
+                    <div>
+                        <strong>Mode aperçu local</strong>
+                        <p>Renseignez vos clés Supabase dans <code>web/js/config.js</code> pour activer Google OAuth2 et Stripe en production. En attendant, vous pouvez tester les deux offres ici :</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="toggleDemoProBtn">Simuler un compte Pro</button>
+                </div>
+
+                <!-- Zone non connecté -->
+                <div id="authSignedOutView">
+                    <p class="modal-intro">Connectez-vous pour synchroniser votre abonnement et vos textes entre <strong>Windows</strong> et <strong>Android</strong>.</p>
+                    <button type="button" class="btn-google" id="googleSignInBtn">
+                        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                            <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/>
+                            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.71H.96v2.33A9 9 0 0 0 9 18z"/>
+                            <path fill="#FBBC05" d="M3.97 10.71A5.41 5.41 0 0 1 3.69 9c0-.59.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3.01-2.33z"/>
+                            <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/>
+                        </svg>
+                        <span>Continuer avec Google</span>
+                    </button>
+
+                    <div class="auth-divider"><span>ou par e-mail (lien magique)</span></div>
+
+                    <form class="email-auth-form" id="magicLinkForm">
+                        <input type="email" id="magicLinkEmail" placeholder="votre@email.fr" required autocomplete="email">
+                        <button type="submit" class="btn btn-secondary">Envoyer le lien</button>
+                    </form>
+                </div>
+
+                <!-- Zone connecté -->
+                <div id="authSignedInView" hidden>
+                    <div class="user-card">
+                        <div class="user-card-info">
+                            <div class="user-card-name" id="userCardName">Utilisateur</div>
+                            <div class="user-card-email" id="userCardEmail"></div>
+                            <div class="user-card-status" id="userCardStatus"></div>
+                        </div>
+                        <div class="user-card-actions">
+                            <button type="button" class="chip-btn" id="refreshSubBtn">Actualiser</button>
+                            <button type="button" class="chip-btn" id="manageBillingBtn" hidden>Gérer mon abonnement</button>
+                            <button type="button" class="chip-btn chip-btn-danger" id="signOutBtn">Déconnexion</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="auth-feedback" id="authFeedback" hidden></p>
+
+                <!-- Comparatif Gratuit / Pro -->
+                <div class="pricing-grid" id="pricingSection">
+                    <div class="plan-card">
+                        <div class="plan-card-head">
+                            <h3>Gratuit</h3>
+                            <span class="plan-price">0 €</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li>Découpage <strong>par syllabes</strong>, muettes &amp; liaisons</li>
+                            <li>Polices <strong>Sans sérif</strong> (Lexend, Verdana, Arial)</li>
+                            <li>Taille du texte ajustable &amp; mode lecture seul</li>
+                        </ul>
+                    </div>
+
+                    <div class="plan-card plan-card-pro">
+                        <div class="plan-card-head">
+                            <h3>CaméléMots Pro</h3>
+                            <span class="plan-price" id="proPriceMonthly">3,90 € / mois</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li>Découpage <strong>par phrases</strong> (groupes de souffle)</li>
+                            <li>Polices <strong>Avec sérif</strong> + <strong>Andika</strong> &amp; <strong>Atkinson</strong></li>
+                            <li>Palette des <strong>7 couleurs</strong>, espacement très aéré &amp; sépia</li>
+                            <li><strong>Impression / Export PDF</strong> prêt pour la classe</li>
+                            <li><strong>Bibliothèque Cloud</strong> synchronisée Android &amp; Windows</li>
+                        </ul>
+                        <div class="pro-cta-row" id="proCtaRow">
+                            <button type="button" class="btn btn-primary" id="checkoutMonthlyBtn">Mensuel · 3,90 €</button>
+                            <button type="button" class="btn btn-secondary" id="checkoutYearlyBtn">Annuel · 29 € (-38 %)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Bibliothèque Cloud (Pro) -->
+    <div class="modal-backdrop" id="libraryModal" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+            <div class="modal-header">
+                <h2 id="libraryModalTitle">Mes textes sauvegardés (Cloud)</h2>
+                <button type="button" class="modal-close" data-close-modal="libraryModal" aria-label="Fermer">✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="save-text-form" id="saveCloudTextForm">
+                    <input type="text" id="cloudTextTitle" placeholder="Titre de votre texte (ex. La promenade en forêt)" maxlength="100" required>
+                    <button type="submit" class="btn btn-primary">Enregistrer le texte actuel</button>
+                </form>
+                <p class="auth-feedback" id="libraryFeedback" hidden></p>
+                <div class="cloud-list" id="cloudTextList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDK Supabase (chargement léger avec repli hors-ligne automatique) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

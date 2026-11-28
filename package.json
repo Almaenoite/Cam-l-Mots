@@ -1,0 +1,60 @@
+{
+  "name": "camelemots",
+  "version": "1.0.0",
+  "description": "CaméléMots — Atelier de lecture adaptée (Web, Windows .exe, Android Play Store & Extension Chrome)",
+  "main": "desktop/main.js",
+  "private": true,
+  "scripts": {
+    "desktop:dev": "electron .",
+    "desktop:build": "electron-builder --win",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/browser": "^6.0.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.camelemots.desktop",
+    "productName": "CaméléMots",
+    "directories": {
+      "output": "dist-windows"
+    },
+    "files": [
+      "desktop/**/*",
+      "web/**/*",
+      "package.json"
+    ],
+    "protocols": [
+      {
+        "name": "CaméléMots Auth",
+        "schemes": [
+          "camelemots"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "web/assets/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
