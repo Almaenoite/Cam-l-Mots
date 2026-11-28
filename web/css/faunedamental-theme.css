@@ -1,0 +1,196 @@
+/* =========================================================================
+   Faunedamental — Charte partagée Atelier Papier
+   Utilisée à l'identique sur Calculosore, CaméléMots et Léoparle.
+   Chaque application surcharge uniquement --fd-accent / --fd-accent-hover / --fd-accent-soft.
+   ========================================================================= */
+:root {
+  --fd-bg: #FBF7F0;
+  --fd-surface: #FFFFFF;
+  --fd-surface-soft: #F5EFE4;
+  --fd-surface-warm: #EFE7DA;
+  --fd-ink: #26231F;
+  --fd-muted: #6B6359;
+  --fd-muted-light: #8A8175;
+  --fd-border: #EFE7DA;
+  --fd-border-strong: #DFD2BD;
+
+  --fd-accent: #D46A4C;
+  --fd-accent-hover: #BF5A3E;
+  --fd-accent-soft: #FAEBE5;
+
+  --fd-success: #3B8263;
+  --fd-success-soft: #E7F3ED;
+  --fd-danger: #C94A38;
+  --fd-danger-soft: #FCECE9;
+
+  --fd-radius-card: 24px;
+  --fd-radius-inner: 16px;
+  --fd-radius-pill: 999px;
+  --fd-shadow-header: 0 6px 24px rgba(38, 35, 31, 0.05);
+  --fd-shadow-card: 0 4px 16px rgba(38, 35, 31, 0.04);
+  --fd-shadow-modal: 0 24px 64px rgba(38, 35, 31, 0.16);
+
+  --fd-font-head: 'Quicksand', ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+  --fd-font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* En-tête pilule flottante unifié */
+.fd-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 12px 16px 6px;
+  background: linear-gradient(180deg, rgba(251, 247, 240, 0.96) 72%, rgba(251, 247, 240, 0));
+}
+
+.fd-header {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--fd-surface);
+  border: 1px solid var(--fd-border);
+  border-radius: var(--fd-radius-pill);
+  padding: 7px 14px 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: var(--fd-shadow-header);
+}
+
+.fd-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fd-back-portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 7px;
+  border-radius: var(--fd-radius-pill);
+  background: var(--fd-surface-soft);
+  border: 1px solid var(--fd-border);
+  color: var(--fd-muted);
+  font-family: var(--fd-font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.fd-back-portal:hover {
+  background: #ECE2D2;
+  color: var(--fd-ink);
+  border-color: var(--fd-border-strong);
+}
+
+.fd-back-portal img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.fd-header-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--fd-border-strong);
+  flex-shrink: 0;
+}
+
+.fd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.fd-brand-logo-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--fd-accent-soft);
+  border: 1px solid var(--fd-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.fd-brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.fd-brand-title {
+  font-family: var(--fd-font-head);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  color: var(--fd-ink);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.fd-brand-tagline {
+  display: block;
+  font-family: var(--fd-font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--fd-muted-light);
+  line-height: 1.2;
+}
+
+.fd-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fd-pro-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--fd-font-body);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--fd-radius-pill);
+  background: var(--fd-accent-soft);
+  color: var(--fd-accent);
+  border: 1px solid rgba(38, 35, 31, 0.08);
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .fd-header-wrap {
+    padding: 8px 10px 4px;
+  }
+  .fd-header {
+    border-radius: 22px;
+    padding: 8px 12px;
+  }
+  .fd-back-portal span {
+    display: none;
+  }
+  .fd-back-portal {
+    padding: 6px;
+  }
+  .fd-brand-tagline {
+    display: none;
+  }
+}

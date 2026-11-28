@@ -62,10 +62,10 @@ function createMainWindow() {
         height: 820,
         minWidth: 780,
         minHeight: 560,
-        title: 'CaméléMots — Atelier de lecture adaptée',
+        title: 'CaméléMots — Faunedamental',
         icon: path.join(__dirname, '..', 'web', 'assets', 'logo.png'),
         autoHideMenuBar: true,
-        backgroundColor: '#F4F6FA',
+        backgroundColor: '#FBF7F0',
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             contextIsolation: true,

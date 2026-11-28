@@ -3,25 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#E67E22">
-    <title>CaméléMots — Atelier de lecture adaptée</title>
+    <meta name="theme-color" content="#4A8B71">
+    <title>CaméléMots — Faunedamental</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Lora:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;500;600&family=Lora:wght@400;600&family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/faunedamental-theme.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="app-header">
-        <div class="brand">
-            <img src="assets/logo.png" alt="Logo CaméléMots" class="brand-logo">
-            <div class="brand-text">
-                <h1>CaméléMots</h1>
-                <span class="brand-tagline">Atelier de lecture adaptée</span>
+    <div class="fd-header-wrap">
+    <header class="app-header fd-header">
+        <div class="fd-header-left">
+            <a class="fd-back-portal" href="https://faunedamental.fr/" title="Retour au portail Faunedamental">
+                <img src="assets/faunedamental-logo.svg" alt="Faunedamental">
+                <span>Faunedamental</span>
+            </a>
+            <span class="fd-header-divider" aria-hidden="true"></span>
+            <div class="brand fd-brand">
+                <div class="fd-brand-logo-wrap">
+                    <img src="assets/logo.png" alt="Logo CaméléMots" class="brand-logo fd-brand-logo">
+                </div>
+                <div class="brand-text">
+                    <h1 class="fd-brand-title">CaméléMots</h1>
+                    <span class="brand-tagline fd-brand-tagline">Lecture adaptée</span>
+                </div>
             </div>
         </div>
-        <div class="header-actions">
+        <div class="header-actions fd-header-actions">
             <button
                 type="button"
                 class="btn btn-secondary btn-menu-toggle"
@@ -69,13 +80,16 @@
                 <span>Imprimer / PDF</span>
                 <span class="pro-tag pro-tag-light">PRO</span>
             </button>
-            <button type="button" class="btn btn-account" id="accountBtn" title="Compte et abonnement CaméléMots">
-                <span class="account-avatar" id="accountAvatar" aria-hidden="true">👤</span>
+            <button type="button" class="btn btn-account" id="accountBtn" title="Compte et Pass Éducatif Pro">
+                <span class="account-avatar" id="accountAvatar" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
                 <span id="accountBtnLabel">Connexion</span>
                 <span class="plan-pill" id="accountPlanPill" hidden>PRO</span>
             </button>
         </div>
     </header>
+    </div>
 
     <section class="toolbar" id="toolbarMenu" aria-label="Réglages de lecture">
         <div class="toolbar-inner">

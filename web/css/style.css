@@ -1,18 +1,22 @@
 :root {
-    --accent-color: #E67E22;
-    --primary-text: #2C3E50;
-    --ui-bg: #F4F6FA;
+    --fd-accent: #4A8B71;
+    --fd-accent-hover: #3B735C;
+    --fd-accent-soft: #E7F3ED;
+
+    --accent-color: #4A8B71;
+    --primary-text: #26231F;
+    --ui-bg: #FBF7F0;
     --surface: #FFFFFF;
-    --surface-muted: #F8FAFC;
-    --border: #E2E8F0;
-    --border-strong: #CBD5E1;
-    --text-main: #1E293B;
-    --text-muted: #64748B;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --surface-muted: #F5EFE4;
+    --border: #EFE7DA;
+    --border-strong: #DFD2BD;
+    --text-main: #26231F;
+    --text-muted: #6B6359;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-sm: 0 2px 8px rgba(38, 35, 31, 0.04);
+    --shadow-md: 0 6px 22px rgba(38, 35, 31, 0.05);
 }
 
 *,
@@ -26,7 +30,7 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100%;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--fd-font-body);
     background-color: var(--ui-bg);
     color: var(--text-main);
     -webkit-font-smoothing: antialiased;
@@ -38,28 +42,9 @@ body {
     min-height: 100vh;
 }
 
-/* ==================== Header ==================== */
+/* ==================== Header (harmonisé Atelier Papier) ==================== */
 .app-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 24px;
     background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand-logo {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    flex-shrink: 0;
 }
 
 .brand-text {
@@ -68,39 +53,18 @@ body {
     gap: 1px;
 }
 
-.brand-text h1 {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--primary-text);
-}
-
-.brand-tagline {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
 /* ==================== Buttons ==================== */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 38px;
+    gap: 7px;
+    height: 36px;
     padding: 0 14px;
-    border-radius: var(--radius-sm);
-    font-family: inherit;
+    border-radius: 999px;
+    font-family: var(--fd-font-head);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     border: 1px solid transparent;
     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
@@ -123,18 +87,18 @@ body {
 }
 
 .btn-primary:hover {
-    filter: brightness(0.94);
+    background-color: var(--fd-accent-hover);
 }
 
 .btn-secondary {
-    background-color: var(--surface);
+    background-color: var(--surface-muted);
     color: var(--text-main);
-    border-color: var(--border-strong);
+    border-color: var(--border);
 }
 
 .btn-secondary:hover {
-    background-color: var(--surface-muted);
-    border-color: #94A3B8;
+    background-color: #ECE2D2;
+    border-color: var(--border-strong);
 }
 
 .btn-secondary.active {
@@ -154,9 +118,9 @@ body {
 }
 
 .btn-menu-toggle[aria-expanded="true"] {
-    border-color: var(--accent-color);
+    border-color: rgba(74, 139, 113, 0.45);
     color: var(--primary-text);
-    background-color: color-mix(in srgb, var(--accent-color) 8%, #FFFFFF);
+    background-color: var(--fd-accent-soft);
 }
 
 .chip-btn {
@@ -184,25 +148,29 @@ body {
     color: #DC2626;
 }
 
-/* ==================== Toolbar (Menu déroulant pliable) ==================== */
+/* ==================== Toolbar (Menu déroulant pliable — Atelier Papier) ==================== */
 .toolbar {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 20;
+    width: calc(100% - 32px);
+    max-width: 1280px;
+    margin: 6px auto 0;
     background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-radius: 22px;
     box-shadow: var(--shadow-sm);
     display: grid;
     grid-template-rows: 1fr;
     opacity: 1;
-    transition: grid-template-rows 0.26s ease, opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: grid-template-rows 0.26s ease, opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, margin 0.2s ease;
 }
 
 .toolbar.collapsed {
     grid-template-rows: 0fr;
     opacity: 0;
-    border-bottom-color: transparent;
+    border-color: transparent;
     box-shadow: none;
+    margin-top: 0;
     pointer-events: none;
 }
 
