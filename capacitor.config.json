@@ -1,16 +1,12 @@
 {
-  "appId": "com.camelemots.app",
+  "appId": "fr.faunedamental.camelemots",
   "appName": "CaméléMots",
   "webDir": "web",
-  "android": {
-    "path": "mobile/android",
-    "allowMixedContent": false,
-    "backgroundColor": "#F4F6FA"
+  "server": {
+    "androidScheme": "https"
   },
-  "plugins": {
-    "SplashScreen": {
-      "launchShowDuration": 800,
-      "backgroundColor": "#F4F6FA"
-    }
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FBF7F0"
   }
 }

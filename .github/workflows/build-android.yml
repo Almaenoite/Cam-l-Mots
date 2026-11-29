@@ -1,0 +1,108 @@
+name: Build Android (APK + Play Store AAB)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Capacitor dependencies
+        run: npm install
+
+      - name: Initialize fresh Capacitor Android project
+        run: |
+          rm -rf android
+          npx cap add android
+
+      - name: Configure OAuth2 deep-link (fr.faunedamental.camelemots://auth-callback)
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const p = 'android/app/src/main/AndroidManifest.xml';
+          let xml = fs.readFileSync(p, 'utf8');
+          const filter = `
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="fr.faunedamental.camelemots" android:host="auth-callback" />
+            </intent-filter>`;
+          if (!xml.includes('android:scheme="fr.faunedamental.camelemots"')) {
+            xml = xml.replace('</activity>', filter + '\n        </activity>');
+            fs.writeFileSync(p, xml, 'utf8');
+          }
+          EOF
+
+      - name: Generate Android icons & Atelier Papier splash screen
+        run: |
+          mkdir -p cap-assets
+          if [ -f assets/CameleMots.png ]; then
+            cp assets/CameleMots.png cap-assets/icon.png
+            cp assets/CameleMots.png cap-assets/splash.png
+          else
+            cp web/assets/logo.png cap-assets/icon.png
+            cp web/assets/logo.png cap-assets/splash.png
+          fi
+          npx --yes @capacitor/assets generate --android --assetPath cap-assets --iconBackgroundColor '#FBF7F0' --splashBackgroundColor '#FBF7F0'
+          rm -rf cap-assets
+
+      - name: Sync web assets to Android
+        run: npx cap sync android
+
+      - name: Build installable APK (debug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Build Play Store AAB (release)
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > release.keystore
+            ./gradlew bundleRelease \
+              -Pandroid.injected.signing.store.file="$PWD/release.keystore" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASS"
+          else
+            ./gradlew bundleRelease
+          fi
+
+      - name: Prepare output files
+        run: |
+          mkdir -p android-out
+          cp android/app/build/outputs/apk/debug/app-debug.apk android-out/CameleMots-Android.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab android-out/CameleMots-PlayStore.aab
+
+      - name: Upload Android APK & Play Store AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: CameleMots-Android
+          path: android-out/*

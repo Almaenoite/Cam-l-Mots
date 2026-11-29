@@ -14,7 +14,7 @@
         // Schémas de redirection OAuth2 (Google) par plateforme
         OAUTH_REDIRECTS: {
             desktop: 'camelemots://auth-callback',
-            android: 'com.camelemots.app://auth-callback'
+            android: 'fr.faunedamental.camelemots://auth-callback'
         },
 
         // Libellés tarifaires affichés dans la fenêtre d'abonnement (les vrais prix sont dans Stripe)
