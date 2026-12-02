@@ -25,6 +25,8 @@ jobs:
         run: npm install
 
       - name: Build Windows portable & installer (.exe)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run desktop:build
 
       - name: Upload Windows artifacts
